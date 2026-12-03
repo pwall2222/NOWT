@@ -388,12 +388,18 @@ public class LoadoutElement
     [JsonIgnore]
     public Guid CharacterId { get; set; }
 
+    [JsonPropertyName("Subject")]
+    public Guid Subject { get; set; }
+
     [JsonPropertyName("Loadout")]
     public LoadoutLoadout Loadout { get; set; }
 }
 
 public class LoadoutLoadout
 {
+    [JsonPropertyName("Subject")]
+    public Guid Subject { get; set; }
+
     [JsonPropertyName("Expressions")]
     public Sprays Sprays { get; set; }
 
@@ -832,8 +838,68 @@ public class Presence
     public long Time { get; set; }
 }
 
+// Riot keeps switching the private presence between a flat layout and one nested under
+// matchPresenceData / partyPresenceData. Read the Effective* properties, which take
+// whichever layout is present.
+public class MatchPresenceData
+{
+    [JsonPropertyName("sessionLoopState")]
+    public string SessionLoopState { get; set; }
+
+    [JsonPropertyName("provisioningFlow")]
+    public string ProvisioningFlow { get; set; }
+
+    [JsonPropertyName("matchMap")]
+    public string MatchMap { get; set; }
+
+    [JsonPropertyName("queueId")]
+    public string QueueId { get; set; }
+}
+
+public class PartyPresenceData
+{
+    [JsonPropertyName("partyId")]
+    public string PartyId { get; set; }
+
+    [JsonPropertyName("partyState")]
+    public string PartyState { get; set; }
+
+    [JsonPropertyName("queueId")]
+    public string QueueId { get; set; }
+}
+
 public class PresencesPrivate
 {
+    [JsonPropertyName("matchPresenceData")]
+    public MatchPresenceData MatchPresenceData { get; set; }
+
+    [JsonPropertyName("partyPresenceData")]
+    public PartyPresenceData PartyPresenceData { get; set; }
+
+    [JsonIgnore]
+    public Guid EffectivePartyId =>
+        PartyId != Guid.Empty
+            ? PartyId
+            : Guid.TryParse(PartyPresenceData?.PartyId, out var id)
+                ? id
+                : Guid.Empty;
+
+    [JsonIgnore]
+    public string EffectiveMatchMap =>
+        string.IsNullOrEmpty(MatchMap) ? MatchPresenceData?.MatchMap : MatchMap;
+
+    [JsonIgnore]
+    public string EffectiveQueueId =>
+        QueueId ?? MatchPresenceData?.QueueId ?? PartyPresenceData?.QueueId;
+
+    [JsonIgnore]
+    public string EffectiveProvisioningFlow =>
+        ProvisioningFlow ?? MatchPresenceData?.ProvisioningFlow;
+
+    [JsonIgnore]
+    public string EffectiveSessionLoopState =>
+        SessionLoopState ?? MatchPresenceData?.SessionLoopState;
+
     [JsonPropertyName("isValid")]
     public bool IsValid { get; set; }
 

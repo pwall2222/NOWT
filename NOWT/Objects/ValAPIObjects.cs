@@ -5,6 +5,34 @@ using System.Text.Json.Serialization;
 
 namespace NOWT.Objects;
 
+public class ValApiSeasonsResponse
+{
+    [JsonPropertyName("status")]
+    public int Status { get; set; }
+
+    [JsonPropertyName("data")]
+    public ValApiSeason[] Data { get; set; }
+}
+
+public class ValApiSeason
+{
+    [JsonPropertyName("uuid")]
+    public Guid Uuid { get; set; }
+
+    [JsonPropertyName("displayName")]
+    public string DisplayName { get; set; }
+
+    // "EAresSeasonType::Act" for acts, null for episodes.
+    [JsonPropertyName("type")]
+    public string Type { get; set; }
+
+    [JsonPropertyName("startTime")]
+    public DateTimeOffset StartTime { get; set; }
+
+    [JsonPropertyName("endTime")]
+    public DateTimeOffset EndTime { get; set; }
+}
+
 public class Urls
 {
     public string Name { get; init; }

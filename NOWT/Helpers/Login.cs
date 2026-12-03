@@ -160,11 +160,68 @@ public static class Login
 
     private static async Task GetLatestVersionAsync()
     {
-        var lines = await File.ReadAllLinesAsync(
-                Constants.LocalAppDataPath + "\\ValAPI\\version.json"
-            )
-            .ConfigureAwait(false);
-        Constants.Version = lines[0];
+        var version = await GetClientVersionFromGameLogAsync().ConfigureAwait(false);
+        if (string.IsNullOrEmpty(version))
+        {
+            var lines = await File.ReadAllLinesAsync(
+                    Constants.LocalAppDataPath + "\\ValAPI\\version.json"
+                )
+                .ConfigureAwait(false);
+            version = lines[0];
+        }
+
+        Constants.Version = version;
+        Constants.Log.Information("Using client version {Version}", version);
+    }
+
+    // The game writes its exact client version to ShooterGame.log. valorant-api.com can be a patch
+    // behind, and Riot answers some requests (content-service among them) with 404 when the
+    // X-Riot-ClientVersion header is stale, which left every player shown as unrated.
+    private static async Task<string> GetClientVersionFromGameLogAsync()
+    {
+        const string marker = "CI server version:";
+        var path = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "VALORANT",
+            "Saved",
+            "Logs",
+            "ShooterGame.log"
+        );
+        if (!File.Exists(path))
+            return null;
+
+        try
+        {
+            // The game keeps the log open for writing, so share it.
+            await using var stream = new FileStream(
+                path,
+                FileMode.Open,
+                FileAccess.Read,
+                FileShare.ReadWrite | FileShare.Delete
+            );
+            using var reader = new StreamReader(stream);
+            string line;
+            while ((line = await reader.ReadLineAsync().ConfigureAwait(false)) != null)
+            {
+                var index = line.IndexOf(marker, StringComparison.Ordinal);
+                if (index < 0)
+                    continue;
+
+                var version = line[(index + marker.Length)..].Trim();
+                var parts = version.Split('-');
+                // Older builds logged "release-08.11-12-2371313"; the header wants
+                // "release-08.11-shipping-12-2371313". Current builds already include it.
+                if (parts.Length == 4 && parts[2] != "shipping")
+                    version = string.Join('-', parts[0], parts[1], "shipping", parts[2], parts[3]);
+                return version;
+            }
+        }
+        catch (Exception e)
+        {
+            Constants.Log.Warning("Could not read the client version from ShooterGame.log: {e}", e);
+        }
+
+        return null;
     }
 
     public static async Task<RestResponse> DoCachedRequestAsync(

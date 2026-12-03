@@ -63,6 +63,6 @@ Filename: "{app}\NOWT.exe"; Description: "{cm:LaunchProgram,{#MyAppSetupName}}";
 function InitializeSetup: Boolean;
 begin
   ExtractTemporaryFile('netcorecheck_x64.exe');
-  Dependency_AddDotNet60Desktop;
+  Dependency_AddDotNet100Desktop;
   Result := True;
 end;

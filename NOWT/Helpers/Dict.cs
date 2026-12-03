@@ -8,7 +8,9 @@ static class SafeDict
         TV defaultValue = default(TV)
     )
     {
-        TV value;
-        return dict.TryGetValue(key, out value) ? value : defaultValue;
+        // dict is null when its cache file couldn't be read.
+        if (dict is null || key is null)
+            return defaultValue;
+        return dict.TryGetValue(key, out var value) ? value : defaultValue;
     }
 }

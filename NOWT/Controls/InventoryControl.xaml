@@ -96,6 +96,11 @@
 				Grid.Column="3" Grid.Row="4"
 				Image="{Binding SkinDataObject.JudgeImage, ElementName=Self}"
 				TooltipName="{Binding SkinDataObject.JudgeName, ElementName=Self}" />
+			<!-- The sidearm column is full, so the Bandit takes the free slot here. -->
+			<controls:InventoryEntryControl
+				Grid.Column="3" Grid.Row="5"
+				Image="{Binding SkinDataObject.BanditImage, ElementName=Self}"
+				TooltipName="{Binding SkinDataObject.BanditName, ElementName=Self}" />
 
 			<controls:InventoryEntryControl
 				Grid.Column="4" Grid.Row="1"
@@ -113,6 +118,10 @@
 				Grid.Column="4" Grid.Row="4"
 				Image="{Binding SkinDataObject.VandalImage, ElementName=Self}"
 				TooltipName="{Binding SkinDataObject.VandalName, ElementName=Self}" />
+			<controls:InventoryEntryControl
+				Grid.Column="4" Grid.Row="5"
+				Image="{Binding SkinDataObject.WardenImage, ElementName=Self}"
+				TooltipName="{Binding SkinDataObject.WardenName, ElementName=Self}" />
 
 			<controls:InventoryEntryControl
 				Grid.Column="5" Grid.Row="0"

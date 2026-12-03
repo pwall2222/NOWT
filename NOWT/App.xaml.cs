@@ -6,7 +6,7 @@ using System.Windows;
 using System.Windows.Threading;
 using AutoUpdaterDotNET;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Toolkit.Mvvm.DependencyInjection;
+using CommunityToolkit.Mvvm.DependencyInjection;
 using RestoreWindowPlace;
 using Serilog;
 using NOWT.Helpers;

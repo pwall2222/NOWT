@@ -92,9 +92,9 @@ Please check the [issues tab](https://github.com/pwall2222/NOWT/issues) before m
 
 ## Built With
 
-* [WPF](https://docs.microsoft.com/en-us/dotnet/desktop/wpf/?view=netdesktop-6.0)
+* [WPF](https://docs.microsoft.com/en-us/dotnet/desktop/wpf/?view=netdesktop-10.0)
 * [C#](https://docs.microsoft.com/en-us/dotnet/csharp/)
-* [.NET 6.0](https://dotnet.microsoft.com/)
+* [.NET 10](https://dotnet.microsoft.com/)
 
 I knew none of these things before making this lol
 

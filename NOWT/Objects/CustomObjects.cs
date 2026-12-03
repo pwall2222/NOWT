@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Windows;
-using Microsoft.Toolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace NOWT.Objects;
 
@@ -65,6 +65,18 @@ public partial class SeasonData
 [INotifyPropertyChanged]
 public partial class SkinData
 {
+    [ObservableProperty]
+    private Uri _banditImage;
+
+    [ObservableProperty]
+    private string _banditName;
+
+    [ObservableProperty]
+    private Uri _wardenImage;
+
+    [ObservableProperty]
+    private string _wardenName;
+
     [ObservableProperty]
     private Uri _aresImage;
 
