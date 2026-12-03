@@ -17,14 +17,14 @@ jobs:
       TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
         with:
           submodules: true
           ref: ${{ env.TAG }}
-      - name: Setup .NET Core SDK 6.0.400
-        uses: actions/setup-dotnet@v3
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 6.0.400
+          global-json-file: global.json
       - name: Install dependencies
         run: dotnet restore
       - name: Build
@@ -49,19 +49,19 @@ jobs:
           Rename-Item ./inno/out/NOWT.exe NOWT-Installer.exe
       - name: Get CHANGELOG
         id: changelog
-        uses: requarks/changelog-action@v1.8.1
+        uses: requarks/changelog-action@v1.11.0
         with:
           token: ${{ github.token }}
           tag: ${{ env.TAG }}
           writeToFile: false
           excludeTypes: chore,ci,build,docs,style
       - name: Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             ./inno/out/NOWT-Installer.exe
             ./inno/NOWT.exe
           tag_name: ${{ env.TAG }}
           body: |
-            ![Release downloads](https://img.shields.io/github/downloads/pwall2222/NOWT/${{ env.TAG }}/total)
+            ![Release downloads](https://img.shields.io/github/downloads/${{ github.repository }}/${{ env.TAG }}/total)
             ${{ steps.changelog.outputs.changes }}

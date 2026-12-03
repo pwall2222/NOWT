@@ -2,6 +2,8 @@ name: Semver
 
 on:
   push:
+    # Only main: this workflow bumps the version, tags it and publishes a release.
+    branches: [main]
 
 jobs:
   bump:
@@ -12,7 +14,7 @@ jobs:
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       - name: Get Next Version
         id: semver
         uses: ietf-tools/semver-action@v1
@@ -34,7 +36,7 @@ jobs:
           major: ${{ steps.semver.outputs.nextMajorStrict }}
       - name: Push new version to repo
         if: steps.semver.outputs.next != steps.semver.outputs.current
-        uses: stefanzweifel/git-auto-commit-action@v4
+        uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: "chore: bump version to ${{ steps.semver.outputs.next }}"
           file_pattern: "*.csproj *.xml *.iss"

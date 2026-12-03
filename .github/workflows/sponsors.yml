@@ -10,10 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 🛎️
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
 
       - name: Add GitHub Sponsors to Readme
-        uses: JamesIves/github-sponsors-readme-action@v1.1.0
+        uses: JamesIves/github-sponsors-readme-action@v1.6.1
         with:
           token: ${{ secrets.SECRETS }}
           file: 'README.md'
